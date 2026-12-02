@@ -5,69 +5,82 @@
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-google-sans), var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 239 84% 67%;
+    --background: #faf9f5;
+    --foreground: #141413;
+    --card: #faf9f5;
+    --card-foreground: #141413;
+    --popover: #faf9f5;
+    --popover-foreground: #141413;
+    --primary: #cc785c;
+    --primary-foreground: #ffffff;
+    --secondary: #efe9de;
+    --secondary-foreground: #141413;
+    --muted: #f5f0e8;
+    --muted-foreground: #6c6a64;
+    --accent: #e8e0d2;
+    --accent-foreground: #141413;
+    --destructive: #c64545;
+    --destructive-foreground: #ffffff;
+    --border: #e6dfd8;
+    --input: #e6dfd8;
+    --ring: #cc785c;
     --radius: 0.5rem;
-    --json-string: #0284c7;
-    --json-number: #9333ea;
-    --json-bool: #4f46e5;
+
+    --json-key: #a8a49c;
+    --json-string: #96b0cf;
+    --json-number: #e8a55a;
+    --json-bool: #5db8a6;
+    --json-punct: #6f6c66;
   }
 
   .dark {
-    --background: 227 29% 6%;
-    --foreground: 210 40% 96%;
-    --card: 227 33% 11%;
-    --card-foreground: 210 40% 96%;
-    --popover: 227 33% 11%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 227 27% 15%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 227 27% 15%;
-    --muted-foreground: 225 20% 61%;
-    --accent: 227 27% 15%;
-    --accent-foreground: 210 40% 96%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 228 27% 19%;
-    --input: 228 27% 19%;
-    --ring: 239 84% 67%;
-    --json-string: #38bdf8;
-    --json-number: #c084fc;
-    --json-bool: #818cf8;
+    --background: #181715;
+    --foreground: #faf9f5;
+    --card: #252320;
+    --card-foreground: #faf9f5;
+    --popover: #252320;
+    --popover-foreground: #faf9f5;
+    --primary: #cc785c;
+    --primary-foreground: #ffffff;
+    --secondary: #1f1e1b;
+    --secondary-foreground: #faf9f5;
+    --muted: #1f1e1b;
+    --muted-foreground: #a09d96;
+    --accent: #302d29;
+    --accent-foreground: #faf9f5;
+    --destructive: #c64545;
+    --destructive-foreground: #ffffff;
+    --border: #35322d;
+    --input: #35322d;
+    --ring: #cc785c;
   }
 }
 
 /* ---- Inspector UI ---- */
 
-.json-key { color: hsl(var(--foreground)); font-weight: 500; }
+.json-key { color: var(--json-key); font-weight: 500; }
 .json-string { color: var(--json-string); }
 .json-number { color: var(--json-number); }
 .json-bool { color: var(--json-bool); font-style: italic; }
+
+/* The signature move: dark product chrome, theme-independent */
+.code-window {
+  background: #181715;
+  border: 1px solid #2e2b27;
+  color: #faf9f5;
+}
+
+.serif-display {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
 
 @keyframes entry-in {
   from { opacity: 0; transform: translateY(-3px); }
@@ -96,7 +109,7 @@
 }
 
 ::selection {
-  background: rgb(99 102 241 / 0.25);
+  background: rgb(204 120 92 / 0.28);
 }
 
 button:not(:disabled),

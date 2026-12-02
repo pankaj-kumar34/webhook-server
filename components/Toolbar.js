@@ -44,15 +44,15 @@ export default function Toolbar({
   };
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-[#23283d] dark:bg-[#10131e]/95">
-      <div className="flex h-14 w-full items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 w-full border-b border-border bg-background/95 backdrop-blur-sm">
+      <div className="flex h-15 w-full items-center justify-between gap-4 px-4 sm:px-6">
         {/* Left: Brand + Endpoint Pill */}
-        <div className="flex min-w-0 flex-1 items-center gap-3.5">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
           <div className="flex shrink-0 items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/30">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
               <Zap className="h-4 w-4" />
             </div>
-            <span className="font-display text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            <span className="font-display text-[1.35rem] font-semibold leading-none tracking-tight text-foreground">
               HookPulse
             </span>
           </div>
@@ -60,47 +60,45 @@ export default function Toolbar({
           <button
             onClick={copyToClipboard}
             title={webhookUrl}
-            className="group hidden min-w-0 max-w-xl items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-100/80 px-3 py-1.5 text-left transition-all hover:border-indigo-500/50 hover:bg-indigo-500/4 dark:border-[#23283d] dark:bg-[#0b0d14] dark:hover:border-indigo-400/50 dark:hover:bg-indigo-500/8 sm:flex"
+            className="group hidden min-w-0 max-w-xl items-center gap-2.5 rounded-lg border border-border bg-muted px-3 py-1.5 text-left transition-all hover:border-primary/45 hover:bg-accent sm:flex"
           >
             <span
               className="relative flex h-2 w-2 shrink-0"
               title={connected ? "Live" : "Reconnecting"}
             >
               {connected && (
-                <span className="live-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+                <span className="live-ring absolute inline-flex h-full w-full rounded-full bg-[#5db8a6]" />
               )}
               <span
                 className={`relative inline-flex h-2 w-2 rounded-full ${
                   connected
-                    ? "bg-emerald-500"
-                    : "bg-slate-400 dark:bg-slate-600"
+                    ? "bg-[#5db8a6]"
+                    : "bg-muted-foreground/40"
                 }`}
               />
             </span>
-            <span className="truncate font-mono text-sm text-slate-600 transition-colors group-hover:text-slate-950 dark:text-[#8892b0] dark:group-hover:text-slate-100">
+            <span className="truncate font-mono text-[13px] text-muted-foreground transition-colors group-hover:text-foreground">
               {copied ? (
-                <span className="text-indigo-600 dark:text-indigo-400">
-                  Copied to clipboard
-                </span>
+                <span className="text-primary">Copied to clipboard</span>
               ) : (
                 webhookUrl
               )}
             </span>
             {copied ? (
-              <Check className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+              <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
             ) : (
-              <Copy className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-indigo-400" />
+              <Copy className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-primary" />
             )}
           </button>
         </div>
 
         {/* Right: Actions */}
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           {onSendTest && (
             <button
               onClick={onSendTest}
               disabled={sendingTest}
-              className="mr-1.5 inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-linear-to-r from-indigo-500 to-violet-600 px-3.5 text-sm font-medium text-white shadow-md shadow-indigo-500/25 transition-all hover:from-indigo-400 hover:to-violet-500 active:scale-[0.98] disabled:opacity-50"
+              className="mr-1.5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm transition-all hover:bg-primary/90 active:scale-[0.98] disabled:opacity-50"
             >
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">
@@ -113,7 +111,7 @@ export default function Toolbar({
             onClick={onRefresh}
             title="New endpoint"
             aria-label="New endpoint"
-            className="group flex h-8.5 w-8.5 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600 dark:text-[#8892b0] dark:hover:bg-[#131726] dark:hover:text-indigo-400"
+            className="group flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <RefreshCw className="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" />
           </button>
@@ -123,7 +121,7 @@ export default function Toolbar({
               onClick={onClear}
               title="Clear requests"
               aria-label="Clear requests"
-              className="flex h-8.5 w-8.5 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:text-[#8892b0] dark:hover:text-rose-400"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-[#c64545]/10 hover:text-[#c64545]"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -133,7 +131,7 @@ export default function Toolbar({
             onClick={toggleTheme}
             title="Toggle theme"
             aria-label="Toggle theme"
-            className="flex h-8.5 w-8.5 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-[#8892b0] dark:hover:bg-[#131726] dark:hover:text-slate-100"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <Sun className="hidden h-4 w-4 dark:block" />
             <Moon className="block h-4 w-4 dark:hidden" />

@@ -25,21 +25,35 @@ function QuickStart({ webhookUrl }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-10">
       <div className="w-full max-w-2xl">
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-[#23283d] dark:bg-[#131726]">
-          <div className="flex items-center justify-between border-b border-slate-200 bg-white/80 px-4 py-2.5 dark:border-[#23283d] dark:bg-[#10131e]">
-            <span className="font-mono text-xs font-medium text-indigo-600 dark:text-indigo-400">
-              cURL
-            </span>
+        <div className="mb-9 text-center">
+          <h2 className="serif-display text-4xl text-foreground">
+            Your endpoint is live
+          </h2>
+          <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Point any webhook at the URL below — every request lands here the
+            moment it arrives.
+          </p>
+        </div>
+        <div className="code-window overflow-hidden rounded-xl">
+          <div className="flex items-center justify-between border-b border-[#2e2b27] px-4 py-2.5">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3a3733]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3a3733]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3a3733]" />
+              </div>
+              <span className="font-mono text-xs font-medium text-[#dba98f]">
+                cURL
+              </span>
+            </div>
             <button
               onClick={copyCurl}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-indigo-600 dark:text-[#8892b0] dark:hover:text-indigo-400"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#a8a49c] transition-colors hover:text-[#faf9f5]"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-indigo-500" />
-                  <span className="text-indigo-600 dark:text-indigo-400">
-                    Copied
-                  </span>
+                  <Check className="h-3.5 w-3.5 text-[#dba98f]" />
+                  <span className="text-[#dba98f]">Copied</span>
                 </>
               ) : (
                 <>
@@ -49,7 +63,7 @@ function QuickStart({ webhookUrl }) {
               )}
             </button>
           </div>
-          <pre className="overflow-x-auto p-4 font-mono text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+          <pre className="overflow-x-auto p-4 font-mono text-sm leading-relaxed text-[#d6d2c8]">
             <code>{curl}</code>
           </pre>
         </div>
@@ -90,23 +104,23 @@ export default function WebhookData({ webhookDataList, webhook }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
       {/* Left Sidebar: Request Stream */}
-      <aside className="flex max-h-[40dvh] w-full shrink-0 flex-col overflow-hidden border-b border-slate-200 bg-slate-100/70 dark:border-[#23283d] dark:bg-[#10131e] lg:max-h-none lg:w-85 lg:border-b-0 lg:border-r xl:w-90">
+      <aside className="flex max-h-[40dvh] w-full shrink-0 flex-col overflow-hidden border-b border-border bg-muted/50 lg:max-h-none lg:w-85 lg:border-b-0 lg:border-r xl:w-90">
         {/* Search & Filter */}
-        <div className="flex flex-col gap-2.5 border-b border-slate-200 px-3.5 py-3 dark:border-[#23283d]">
+        <div className="flex flex-col gap-2.5 border-b border-border px-3.5 py-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-[#8892b0]" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter requests..."
-              className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/40 dark:border-[#23283d] dark:bg-[#0b0d14] dark:text-slate-100 dark:placeholder:text-[#8892b0]"
+              className="w-full rounded-lg border border-border bg-card py-1.5 pl-8 pr-8 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             />
             {query && (
               <button
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -122,8 +136,8 @@ export default function WebhookData({ webhookDataList, webhook }) {
                   onClick={() => setMethodFilter(m)}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     active
-                      ? "bg-indigo-600 text-white shadow-xs"
-                      : "text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 dark:text-[#8892b0] dark:hover:bg-[#181d30] dark:hover:text-slate-200"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-accent hover:text-foreground"
                   }`}
                 >
                   {m === "ALL" ? `All (${webhookDataList.length})` : m}
@@ -134,19 +148,19 @@ export default function WebhookData({ webhookDataList, webhook }) {
         </div>
 
         {/* Stream List */}
-        <div className="flex-1 divide-y divide-slate-200/70 overflow-y-auto dark:divide-[#23283d]/70">
+        <div className="flex-1 divide-y divide-border/60 overflow-y-auto">
           {webhookDataList.length === 0 ? (
             <div className="flex flex-col items-center justify-center px-4 py-14 text-center">
               <span className="relative mb-2.5 flex h-2.5 w-2.5">
-                <span className="live-ring absolute inline-flex h-full w-full rounded-full bg-indigo-400" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-indigo-500" />
+                <span className="live-ring absolute inline-flex h-full w-full rounded-full bg-primary" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
               </span>
-              <p className="text-xs font-medium text-slate-500 dark:text-[#8892b0]">
+              <p className="text-xs font-medium text-muted-foreground">
                 Listening…
               </p>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="px-4 py-12 text-center text-xs text-slate-400 dark:text-[#8892b0]">
+            <div className="px-4 py-12 text-center text-xs text-muted-foreground/70">
               No matching requests
             </div>
           ) : (
@@ -159,8 +173,8 @@ export default function WebhookData({ webhookDataList, webhook }) {
                   onClick={() => setSelectedId(item.id)}
                   className={`webhook-entry flex w-full flex-col gap-1 border-l-2 px-3.5 py-3 text-left transition-colors focus-visible:outline-none ${
                     isSelected
-                      ? "border-l-indigo-500 bg-indigo-500/9 dark:bg-indigo-500/15"
-                      : "border-l-transparent hover:bg-slate-200/50 dark:hover:bg-[#161a2b]"
+                      ? "border-l-primary bg-primary/10"
+                      : "border-l-transparent hover:bg-accent/50"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -170,14 +184,14 @@ export default function WebhookData({ webhookDataList, webhook }) {
                     <span
                       className={`min-w-0 flex-1 truncate text-sm font-medium ${
                         isSelected
-                          ? "text-indigo-700 dark:text-indigo-300"
-                          : "text-slate-800 dark:text-slate-200"
+                          ? "text-primary"
+                          : "text-foreground"
                       }`}
                     >
                       {summary}
                     </span>
                   </div>
-                  <div className="pl-16.6 font-mono text-xs tabular-nums text-slate-400 dark:text-[#8892b0]">
+                  <div className="pl-16.6 font-mono text-xs tabular-nums text-muted-foreground/70">
                     {formatTime(item.timestamp)}
                   </div>
                 </button>
@@ -188,13 +202,13 @@ export default function WebhookData({ webhookDataList, webhook }) {
       </aside>
 
       {/* Right Main Pane: Request Detail or Quick Start */}
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white dark:bg-[#0b0d14]">
+      <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background">
         {webhookDataList.length === 0 ? (
           <QuickStart webhookUrl={webhookUrl} />
         ) : activeItem ? (
           <RequestDetail item={activeItem} webhookUrl={webhookUrl} />
         ) : (
-          <div className="flex flex-1 items-center justify-center p-10 text-sm text-slate-400">
+          <div className="flex flex-1 items-center justify-center p-10 text-sm text-muted-foreground">
             Select a request
           </div>
         )}

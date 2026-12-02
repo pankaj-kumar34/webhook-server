@@ -181,7 +181,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-slate-50 dark:bg-[#0b0d14]">
+    <div className="flex h-dvh flex-col overflow-hidden bg-background">
       <Toolbar
         webhook={webhook}
         onRefresh={refreshWebhook}

@@ -1,5 +1,4 @@
-import localFont from "next/font/local";
-import { Google_Sans, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
@@ -9,16 +8,15 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const googleSans = Google_Sans({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-google-sans",
+  weight: ["500", "600", "700"],
+  variable: "--font-cormorant",
 });
 
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
 });
 
 export const metadata = {
@@ -30,9 +28,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${googleSans.variable} ${geistMono.variable} bg-background font-sans text-foreground antialiased`}
+        className={`${inter.variable} ${cormorant.variable} ${jetbrains.variable} bg-background font-sans text-foreground antialiased`}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}
           <Toaster position="bottom-right" />
         </ThemeProvider>
